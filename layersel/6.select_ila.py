@@ -160,7 +160,7 @@ def rank_layers(task, allowed, sel, search, s0, gate_steps):
 
 
 # k 是保留块数。先按 task.xmass 决定候选列表，模型主干始终完整。
-# ══ 总入口｜从这里按执行顺序读。先筛候选，再学门、选块，最后从零重训。
+# ══ 总入口｜先筛候选，再学门、选块，最后从零重训。
 def run(task, k=14, sel="nll", search=0.45, s0=1.0, gate_steps=64):
     allowed = candidates(task)
     if not 1 <= k <= len(allowed):
